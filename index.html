@@ -1,76 +1,477 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RSK Academy | Learning Store</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RSK Education – Premium Online Classes</title>
 <style>
-:root{--navy:#111d43;--blue:#3157d5;--light:#f3f6fc;--ink:#1d2942;--muted:#68758a;--line:#e3e8f1;--green:#13834b;--red:#b83240}
-*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:10px 14px;font-weight:700;cursor:pointer}button:hover{filter:brightness(.95)}button.secondary{background:#edf1ff;color:#2948ad}button.danger{background:#b83240}button.good{background:#13834b}button.ghost{background:transparent;color:var(--blue);padding:7px}input,select,textarea{width:100%;padding:11px;border:1px solid #d7deea;border-radius:9px;background:#fff;color:var(--ink);margin:5px 0 12px}textarea{min-height:80px;resize:vertical}label{font-size:13px;font-weight:700}.top{height:70px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,calc((100% - 1160px)/2));border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.logo{height:42px;width:42px;border-radius:13px;background:linear-gradient(135deg,#1b348b,#7894ff);color:#fff;display:grid;place-items:center}.wrap{max-width:1160px;margin:auto;padding:20px}.hero{background:linear-gradient(115deg,#111d43,#3459c8);color:white;padding:30px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;margin:12px 0 20px}.hero h1{font-size:clamp(28px,4vw,44px);margin:10px 0}.hero p{color:#dce5ff;line-height:1.6;max-width:650px}.hero .book{font-size:76px;margin:0 25px}.tag{font-size:10px;letter-spacing:1.5px;color:#9bb6ff;font-weight:800}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:15px 0}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.notice{padding:12px 14px;border-radius:10px;background:#e6f7ed;color:#17683d;margin:12px 0}.notice.err{background:#fff0ef;color:#a72d2b}.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}.tabs button{white-space:nowrap}.tabs button.active{background:var(--navy)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.thumb{height:125px;background:#e9eefb;display:grid;place-items:center;color:#3857b7;font-size:34px;font-weight:800;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.cardbody{padding:14px}.card h3{margin:5px 0 7px;font-size:17px}.price{font-size:20px;font-weight:800;color:#2346ac}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.fieldgrid .full{grid-column:1/-1}.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:15px;border-radius:13px;background:#f3f6ff}.stat b{font-size:25px;display:block;color:#2548ae}.status{display:inline-block;padding:5px 9px;border-radius:30px;background:#fff3d5;color:#8a5c00;font-size:12px}.status.ok{background:#e5f7ed;color:#147242}.status.no{background:#ffeded;color:#a52c32}.item{padding:12px 0;border-bottom:1px solid #edf0f5}.item:last-child{border:0}.qr{width:155px;height:155px;margin:8px auto;border:1px dashed #b7c3d8;border-radius:12px;display:grid;place-items:center;overflow:hidden;color:#66738c;text-align:center;padding:8px}.qr img{width:100%;height:100%;object-fit:contain}.modal{position:fixed;inset:0;background:#101a38a8;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modal.show{display:flex}.modalbox{background:#fff;border-radius:17px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto;position:relative}.close{position:absolute;right:12px;top:10px;background:#edf1f8;color:#24304a;padding:6px 10px}.small{font-size:12px}footer{text-align:center;padding:25px;color:#78849a;font-size:12px}.link{color:#3157d5;word-break:break-all}.adminsection{margin-top:10px}.empty{padding:20px;text-align:center;color:var(--muted)}.noticebar{padding:13px;background:#fff8dc;border:1px solid #f2e4a9;border-radius:12px;margin:12px 0}@media(max-width:700px){.wrap{padding:13px}.hero{padding:22px}.hero .book{font-size:45px;margin:0 5px}.fieldgrid{grid-template-columns:1fr}.fieldgrid .full{grid-column:auto}.statgrid{grid-template-columns:repeat(2,1fr)}.top{padding:0 13px}}
+:root{--bg:#070817;--bg2:#101236;--card:rgba(255,255,255,.06);--bd:rgba(255,215,120,.25);--tx:#f6f3ff;--mu:#b9bce0;--gold:#f5c451;--gold2:#fff0b8;--in:#0b0d2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f5ff;--bg2:#ebe6ff;--card:rgba(255,255,255,.85);--bd:rgba(160,110,0,.3);--tx:#1c1740;--mu:#59567f;--gold:#b8860b;--gold2:#8a6200;--in:#fff}}
+:root[data-theme="dark"]{--bg:#070817;--bg2:#101236;--card:rgba(255,255,255,.06);--bd:rgba(255,215,120,.25);--tx:#f6f3ff;--mu:#b9bce0;--gold:#f5c451;--gold2:#fff0b8;--in:#0b0d2b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+.serif{font-family:Georgia,"Times New Roman",serif}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+header,section,footer,.hero,.marq{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:13px 5vw;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.02em;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+nav a{margin-left:16px;color:var(--mu);text-decoration:none;font-size:.9rem;transition:color .25s}nav a:hover{color:var(--gold)}
+/* hero slider */
+.hero{height:min(88vh,720px);min-height:480px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+#slides,.sl,.sl .bg,.ov{position:absolute;inset:0}
+.sl{opacity:0;transition:opacity 1.2s}.sl.on{opacity:1}
+.sl .bg{background-size:cover;background-position:center}
+.sl.on .bg{animation:kb 9s ease-out forwards}
+.ov{background:linear-gradient(180deg,rgba(7,8,23,.55),rgba(7,8,23,.7) 60%,var(--bg))}
+.cap{position:absolute;left:5vw;bottom:70px;z-index:3;background:rgba(0,0,0,.45);border:1px solid var(--bd);color:#fff;padding:6px 14px;border-radius:99px;font-size:.88rem;backdrop-filter:blur(6px);max-width:80vw}
+.hc{position:relative;z-index:3;padding:0 6vw;max-width:900px;color:#fff}
+.badge{display:inline-block;border:1px solid var(--bd);padding:6px 18px;border-radius:99px;color:var(--gold2);font:700 .78rem system-ui;letter-spacing:.2em;margin-bottom:18px;background:rgba(0,0,0,.35);animation:glow 2.6s ease-in-out infinite}
+.hc h1{font-size:clamp(2.2rem,7vw,4.4rem);margin:0 0 14px;line-height:1.1;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hc h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
+.hc p{color:#e5e3f8;margin:0 auto 28px;max-width:600px;font-size:1.1rem}
+.btn{display:inline-block;border:0;border-radius:14px;padding:13px 28px;font-weight:700;cursor:pointer;text-decoration:none;font-size:1rem;color:#241a00;background:linear-gradient(110deg,var(--gold) 30%,var(--gold2) 50%,var(--gold) 70%);background-size:250% 100%;animation:sweep 3s linear infinite;transition:transform .25s,box-shadow .25s;margin:5px}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 32px rgba(245,196,81,.4)}
+.btn.o{background:rgba(0,0,0,.3);animation:none;border:1px solid var(--gold);color:var(--gold2)}
+.btn.d{background:#c62828;color:#fff;animation:none;padding:6px 12px;font-size:.82rem;margin:0}
+.btn.edit{background:#8a6a16;color:#fff;animation:none;padding:6px 12px;font-size:.82rem;margin:0}
+.arr{position:absolute;top:50%;z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:rgba(0,0,0,.4);color:#fff;font-size:1.3rem;cursor:pointer;transform:translateY(-50%);transition:background .25s}
+.arr:hover{background:var(--gold);color:#241a00}#pv{left:2vw}#nx{right:2vw}
+#dots{position:absolute;bottom:26px;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:9px}
+#dots i{width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.4);cursor:pointer;transition:all .35s}#dots i.on{width:30px;background:var(--gold)}
+.marq{overflow:hidden;border-block:1px solid var(--bd);padding:13px 0;color:var(--gold);font:700 .9rem system-ui;letter-spacing:.14em;background:var(--bg2)}
+.marq div{display:inline-block;white-space:nowrap;animation:scroll 30s linear infinite}
+section{padding:72px 6vw}
+.eyebrow{text-align:center;color:var(--gold);font:700 .78rem system-ui;letter-spacing:.25em;margin-bottom:6px}
+h2{font-family:Georgia,serif;font-size:clamp(1.7rem,4.5vw,2.6rem);margin:0 0 34px;text-align:center}
+h2::after{content:"";display:block;width:80px;height:3px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;max-width:1150px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:26px;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:9px;transition:transform .2s ease,box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.card:hover{border-color:var(--gold);box-shadow:0 18px 48px rgba(245,196,81,.2)}
+.card .ic{font-size:2.5rem;width:64px;height:64px;display:grid;place-items:center;border-radius:18px;background:rgba(245,196,81,.12);border:1px solid var(--bd)}
+/* redesigned courses */
+#courses{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 12% 12%,rgba(245,196,81,.09),transparent 38%),radial-gradient(ellipse at 88% 82%,rgba(124,92,255,.12),transparent 42%)}
+#courses:before{content:"";position:absolute;inset:18px 3vw;border:1px solid rgba(245,196,81,.10);border-radius:34px;pointer-events:none;z-index:-1}
+#courses .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 auto 12px;padding:7px 15px;border:1px solid var(--bd);border-radius:99px;background:rgba(245,196,81,.07)}
+#courses h2{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:12px}
+#courses .course-intro{max-width:650px;margin:0 auto 36px;text-align:center;color:var(--mu);font-size:1rem}
+#courseGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:24px}
+#courseGrid .course-card{padding:0;gap:0;border-radius:24px;background:linear-gradient(155deg,rgba(255,255,255,.095),rgba(255,255,255,.025));box-shadow:0 12px 35px rgba(0,0,0,.16);transition:transform .28s,border-color .28s,box-shadow .28s}
+#courseGrid .course-card:before{height:4px;opacity:1}
+#courseGrid .course-head{display:flex;align-items:center;justify-content:space-between;padding:24px 24px 12px}
+#courseGrid .course-card .ic{width:66px;height:66px;font-size:2.2rem;border-radius:20px;background:linear-gradient(135deg,rgba(245,196,81,.2),rgba(124,92,255,.15));box-shadow:inset 0 0 22px rgba(245,196,81,.07)}
+#courseGrid .course-mark{font-size:.68rem;letter-spacing:.12em;font-weight:800;color:var(--gold);border:1px solid var(--bd);border-radius:99px;padding:6px 10px}
+#courseGrid .course-content{padding:8px 24px 24px;display:flex;flex-direction:column;flex:1;gap:11px}
+#courseGrid .course-content h3{font-size:1.22rem;line-height:1.35;margin:0}
+#courseGrid .course-content p{font-size:.94rem;line-height:1.65;color:var(--mu);min-height:3.1em}
+#courseGrid .course-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:15px;border-top:1px solid var(--bd)}
+#courseGrid .course-fee{font-size:1.05rem;font-weight:850;color:var(--gold2)}
+#courseGrid .course-action{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:.88rem;font-weight:800;color:#211800;background:linear-gradient(110deg,var(--gold),var(--gold2));padding:10px 14px;border-radius:12px;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+#courseGrid .course-action:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,196,81,.25)}
+@media(max-width:600px){#courses{padding:58px 5vw}#courses:before{inset:12px 2vw;border-radius:24px}#courseGrid{gap:17px}#courseGrid .course-head{padding:20px 20px 10px}#courseGrid .course-content{padding:8px 20px 20px}}
+
+.card h3{margin:4px 0 0;font-size:1.2rem}.card p{margin:0;color:var(--mu);font-size:.95rem;flex:1}
+.tag{color:var(--gold);font-weight:800;font-size:1.1rem}.card a.btn{margin:8px 0 0;text-align:center}
+.num{font:800 2.6rem Georgia,serif;color:var(--gold);line-height:1}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+.feat .ic{animation:float 4s ease-in-out infinite}
+.cta{margin:20px 6vw 0;border:1px solid var(--bd);border-radius:26px;padding:48px 6vw;text-align:center;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(124,92,255,.18));position:relative;z-index:1}
+.cta h2{margin-bottom:12px}.cta h2::after{display:none}.cta p{color:var(--mu);max-width:560px;margin:0 auto 18px}
+.contact{text-align:center;color:var(--mu);font-size:1.05rem}.contact b{color:var(--gold)}
+#wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:none;place-items:center;font-size:1.8rem;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:pulse 2s infinite}
+#admin{display:none;background:var(--bg2)}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;max-width:1200px;margin:auto}
+form{display:flex;flex-direction:column;gap:8px}
+input,textarea{padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--in);color:var(--tx);font:inherit;width:100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd)}
+.row img{width:54px;height:36px;object-fit:cover;border-radius:6px;margin-right:8px}.row span{flex:1;display:flex;align-items:center}
+.note{color:var(--mu);font-size:.88rem}.top{display:flex;gap:10px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+#modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:20px}
+#modal .box{background:var(--bg2);border:1px solid var(--gold);border-radius:18px;padding:26px;width:min(380px,100%);display:flex;flex-direction:column;gap:10px;animation:pop .35s}
+#msg{color:#ff7b7b;font-size:.88rem;min-height:1.2em}
+footer{padding:30px 5vw;text-align:center;color:var(--mu);border-top:1px solid var(--bd);margin-top:60px}
+@keyframes shine{to{background-position:200% center}}@keyframes sweep{to{background-position:-250% 0}}
+@keyframes float{50%{transform:translateY(-9px)}}@keyframes glow{50%{box-shadow:0 0 20px rgba(245,196,81,.5)}}
+@keyframes scroll{to{transform:translateX(-50%)}}@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 20px rgba(37,211,102,0)}}
+@media (max-width:700px){nav a:not(#adminLink):not(.k){display:none}.arr{display:none}.cap{bottom:60px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.sl{transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand"><div class="logo">RSK</div><div>RSK Academy<div class="muted">Study Material Store</div></div></div><div id="headerActions"><button onclick="openModal('authModal')">Login / Signup</button></div></header>
-<main class="wrap">
-<section class="hero"><div><span class="tag">LEARN • PRACTICE • SUCCEED</span><h1>पढ़ाई का भरोसेमंद साथी</h1><p>Class Notes, Objective और Important PDF — Subject और Chapter के अनुसार खोजें, खरीदें और अपने अकाउंट में पाएँ।</p></div><div class="book">📚</div></section>
-<div id="notice" class="notice hidden"></div><div id="announcement" class="noticebar hidden"></div>
-<section id="studentBar" class="panel hidden"><div class="between"><div><b id="welcome"></b><div class="muted" id="userEmail"></div></div><div class="row"><button class="secondary" onclick="switchTab('profile')">My Profile</button><button class="secondary" onclick="logout()">Logout</button></div></div></section>
-<nav class="tabs" id="mainTabs"><button class="active" data-tab="library" onclick="switchTab('library')">PDF Library</button><button data-tab="my" onclick="switchTab('my')">My PDFs</button><button data-tab="history" onclick="switchTab('history')">Purchase History</button><button data-tab="profile" onclick="switchTab('profile')">Profile</button><button data-tab="help" onclick="switchTab('help')">Help & About</button></nav>
-<section id="libraryPage">
- <div class="between"><div><span class="tag">STUDY MATERIAL</span><h2>PDF Library</h2></div><span class="muted" id="pdfCount"></span></div>
- <div class="fieldgrid"><div><input id="search" placeholder="PDF का नाम खोजें…" oninput="renderLibrary()"></div><div><select id="subjectFilter" onchange="renderLibrary()"><option value="">सभी Subjects</option></select></div><div><select id="chapterFilter" onchange="renderLibrary()"><option value="">सभी Chapters</option></select></div><div><select id="sortFilter" onchange="renderLibrary()"><option value="new">नए पहले</option><option value="low">कम कीमत पहले</option><option value="high">अधिक कीमत पहले</option></select></div></div>
- <div id="library" class="grid"></div>
-</section>
-<section id="myPage" class="panel hidden"><h2>मेरी खरीदी हुई PDF</h2><div id="myPdfs"></div></section>
-<section id="historyPage" class="panel hidden"><h2>Purchase History / Payment Status</h2><div id="history"></div></section>
-<section id="profilePage" class="panel hidden"><h2>My Profile</h2><div id="profileContent"></div></section>
-<section id="helpPage" class="panel hidden"><h2>RSK Academy</h2><p>RSK Academy विद्यार्थियों के लिए डिजिटल अध्ययन सामग्री उपलब्ध कराने का प्लेटफॉर्म है।</p><h3>Contact / Help</h3><p id="contactInfo">सहायता के लिए Admin से संपर्क करें।</p><div class="row"><a id="waLink" class="link" href="#" target="_blank">WhatsApp Support</a><a id="tgLink" class="link" href="#" target="_blank">Telegram Channel</a></div><div class="line"></div><h3>Privacy Policy</h3><p class="muted">यह Demo वेबसाइट जानकारी केवल इसी ब्राउज़र के local storage में रखती है। वास्तविक वेबसाइट पर सुरक्षित सर्वर, स्पष्ट Privacy Policy और डेटा हटाने की प्रक्रिया जरूरी है।</p><h3>Terms & Conditions</h3><p class="muted">खरीदी गई सामग्री का उपयोग व्यक्तिगत अध्ययन के लिए करें। पेमेंट सत्यापन Admin द्वारा किया जाएगा। Refund और उपयोग की शर्तें प्रकाशित करने से पहले स्पष्ट करें।</p></section>
-<section id="adminPage" class="panel hidden"><div class="between"><div><span class="tag">ADMIN CONTROL CENTER</span><h2>Admin Dashboard</h2></div><button class="danger" onclick="adminLogout()">Admin Logout</button></div>
- <div class="tabs" id="adminTabs"><button class="active" onclick="adminTab('dash',this)">Dashboard</button><button onclick="adminTab('pdfs',this)">PDF Manage</button><button onclick="adminTab('payments',this)">Payments</button><button onclick="adminTab('students',this)">Students</button><button onclick="adminTab('subjects',this)">Subjects</button><button onclick="adminTab('settings',this)">Settings</button><button onclick="adminTab('reports',this)">Reports</button></div>
- <div id="adDash" class="adminsection"><div class="statgrid" id="stats"></div><h3>Notice / Announcement</h3><textarea id="announcementInput" placeholder="विद्यार्थियों के लिए सूचना लिखें"></textarea><button onclick="saveAnnouncement()">Notice Publish करें</button></div>
- <div id="adPdfs" class="adminsection hidden"><h3 id="pdfFormTitle">PDF Upload / Add</h3><input id="editId" type="hidden"><div class="fieldgrid"><div><label>PDF Title</label><input id="fTitle" placeholder="जैसे Physics Objective"></div><div><label>Price (₹)</label><input id="fPrice" type="number" min="0" placeholder="जैसे 29"></div><div><label>Subject</label><select id="fSubject"></select></div><div><label>Chapter</label><input id="fChapter" placeholder="Chapter का नाम / नंबर"></div><div class="full"><label>Description</label><textarea id="fDesc"></textarea></div><div><label>Thumbnail Image</label><input id="fThumb" type="file" accept="image/*"></div><div><label>PDF File</label><input id="fFile" type="file" accept="application/pdf"></div></div><button onclick="savePdf()">Save PDF</button><button class="secondary" onclick="clearPdfForm()">Clear</button><div class="line"></div><div id="adminPdfList"></div></div>
- <div id="adPayments" class="adminsection hidden"><h3>Payment Approve / Reject</h3><div id="paymentRequests"></div></div>
- <div id="adStudents" class="adminsection hidden"><h3>Student Management</h3><div id="studentList"></div></div>
- <div id="adSubjects" class="adminsection hidden"><h3>Subject / Chapter Manage</h3><input id="newSubject" placeholder="नया Subject"><button onclick="addSubject()">Subject जोड़ें</button><div id="subjectList"></div><p class="muted">Chapter को PDF जोड़ते समय Chapter field में लिखें।</p></div>
- <div id="adSettings" class="adminsection hidden"><h3>UPI / QR Settings</h3><label>UPI ID</label><input id="upiId" placeholder="yourname@upi"><label>Payee Name</label><input id="payeeName" placeholder="RSK Academy"><label>UPI QR Image</label><input id="qrFile" type="file" accept="image/*"><label>WhatsApp Number (country code सहित)</label><input id="whatsapp" placeholder="91XXXXXXXXXX"><label>Telegram URL</label><input id="telegram" placeholder="https://t.me/yourchannel"><label>Support Email / Contact</label><input id="support" placeholder="support@example.com"><button onclick="saveSettings()">Settings Save करें</button><div class="line"></div><h3>Offer / Discount</h3><input id="discount" type="number" min="0" max="90" placeholder="Discount % (0-90)"><button onclick="saveDiscount()">Discount लागू करें</button><p class="muted">Demo में discount सभी PDF पर लागू दिखेगा।</p></div>
- <div id="adReports" class="adminsection hidden"><h3>Sales & Revenue Report</h3><div id="reportContent"></div><div class="line"></div><h3>Backup & Data Security</h3><button onclick="backupData()">Backup JSON Download</button><label>Backup Restore JSON</label><input id="restoreFile" type="file" accept="application/json"><button class="secondary" onclick="restoreData()">Restore Backup</button><p class="muted">Demo data केवल इसी ब्राउज़र में है। यह वास्तविक server backup नहीं है।</p></div>
-</section>
-</main>
-<footer>© <span id="year"></span> RSK Academy · <a href="#" onclick="switchTab('help');return false">About</a> · Privacy · Terms</footer>
-<div class="modal" id="authModal"><div class="modalbox"><button class="close" onclick="closeModal('authModal')">×</button><h2>Student Login / Signup</h2><label>Name (Signup)</label><input id="authName" placeholder="आपका नाम"><label>Email</label><input id="authEmail" type="email" placeholder="Email"><label>Password</label><input id="authPass" type="password" placeholder="कम से कम 6 अक्षर"><div class="row"><button onclick="signup()">Signup</button><button class="secondary" onclick="login()">Login</button><button class="ghost" onclick="forgotPassword()">Forgot Password?</button></div><p class="muted">यह single-file demo है। वास्तविक password reset के लिए Firebase Authentication जैसी backend service चाहिए।</p></div></div>
-<div class="modal" id="buyModal"><div class="modalbox"><button class="close" onclick="closeModal('buyModal')">×</button><h2 id="buyTitle">PDF खरीदें</h2><p class="price" id="buyPrice"></p><p>UPI QR से पेमेंट करें:</p><div id="buyQr" class="qr">Admin QR यहाँ दिखेगा</div><p class="muted" id="buyUpi"></p><div class="row"><a id="upiPayLink" href="#" class="link">UPI App खोलें</a><button type="button" class="secondary" onclick="copyUpiId()">UPI ID Copy करें</button></div><p class="muted small" id="upiHelp">अगर UPI App नहीं खुलता है, तो ऊपर दिख रहे QR को किसी UPI App से Scan करें।</p><label>पेमेंट के बाद UTR / Transaction ID डालें</label><input id="utrInput" placeholder="UTR Number"><button onclick="submitPayment()">Payment Request भेजें</button><p class="muted small">पेमेंट को Admin अपने बैंक/UPI ऐप में सत्यापित करेगा। Approval के बाद ही PDF खुलेगी।</p></div></div>
+<canvas id="fx"></canvas>
+<header><div class="logo">👑 RSK Education</div>
+<nav><a href="#courses" class="k">Courses</a><a href="#why">FREE NOTES</a><a href="#websites">Websites</a><a href="#contact" class="k">Contact</a><a href="#" id="adminLink" class="k">🔐 Admin</a></nav></header>
+
+<div class="hero">
+<div id="slides"></div><div class="ov"></div>
+<div class="hc"><div class="badge">★ PREMIUM ONLINE CLASSES ★</div>
+<h1 class="serif">Seekho <span>Royal Style</span>,<br>Banao Apna Future</h1>
+<p>Expert teachers, live classes aur har doubt ka solution – RSK Education ke saath padhai hogi bilkul VIP.</p>
+<div><a class="btn" href="#courses">Explore Courses</a><a class="btn o" href="#why">📚 Free Notes</a></div></div>
+<div class="cap" id="cap" style="display:none"></div>
+<button class="arr" id="pv" aria-label="Previous">‹</button><button class="arr" id="nx" aria-label="Next">›</button>
+<div id="dots"></div></div>
+<div class="marq"><div>★ LIVE CLASSES ★ EXPERT TEACHERS ★ DOUBT SOLVING ★ RECORDED LECTURES ★ TESTS &amp; NOTES ★ LIVE CLASSES ★ EXPERT TEACHERS ★ DOUBT SOLVING ★ RECORDED LECTURES ★ TESTS &amp; NOTES ★ </div></div>
+
+<section id="courses"><div class="eyebrow">✦ LEARN WITH THE BEST ✦</div><h2 class="rv">Our Courses</h2><p class="course-intro rv">Apne goals ke hisaab se sahi course chuniye aur expert guidance ke saath apni learning journey shuru kijiye.</p><div class="grid" id="courseGrid"></div></section>
+<section id="why"><div class="eyebrow">✦ FREE LEARNING MATERIAL ✦</div><h2 class="rv">FREE NOTES</h2><p class="course-intro rv">Students ke liye free study material aur learning resources.</p><div class="grid" id="featureGrid"></div></section>
+<section id="websites"><div class="eyebrow">✦ USEFUL LINKS ✦</div><h2 class="rv">Our Websites</h2><p class="course-intro rv">Hamare useful education websites aur learning links.</p><div class="grid" id="siteGrid"></div></section>
+<section id="contact"><div class="eyebrow">✦ GET IN TOUCH ✦</div><h2 class="rv">Contact Us</h2><div class="contact" id="contactPublic">Contact details jald update honge.</div></section>
+
+
+
+
+
+
+
+<section id="admin"><h2>🔐 Admin Panel</h2>
+<div class="top"><span class="note">Local Admin Mode — Firebase nahi hai. Data isi browser/device mein save hoga.</span><button class="btn d" id="logout">Logout</button></div>
+<div class="forms">
+<div><h3>🖼️ Slider Photos</h3><form id="pf"><input type="file" id="pfile" accept="image/*" required><input name="caption" placeholder="Photo caption (optional)"><button class="btn" style="margin:0">Upload Photo</button><div class="note" id="pst"></div></form><div id="pl"></div></div>
+<div><h3>Manage Courses</h3><p class="note">Yahan se course add karein, edit karein ya delete karein.</p><form id="cf"><input name="title" placeholder="Course name" required><textarea name="desc" rows="2" placeholder="Description"></textarea><input name="price" placeholder="Fees (e.g. ₹999/month)"><input name="icon" placeholder="Emoji (📘)" maxlength="4"><button class="btn" style="margin:0">Add Course</button></form><div id="cl"></div></div>
+<div><h3>Manage FREE NOTES Boxes</h3><p class="note">Yahan se FREE NOTES ke box add, edit aur delete karein.</p><form id="ff"><input name="title" placeholder="Box heading / Notes title" required><textarea name="desc" rows="2" placeholder="Description"></textarea><input name="url" type="url" placeholder="Google Drive / PDF link (https://...)"><input name="icon" placeholder="Emoji (📚)" maxlength="4"><button class="btn" style="margin:0">Add FREE NOTES Box</button></form><p class="note">Google Drive mein file ka General access “Anyone with the link – Viewer” karke link yahan paste karein.</p><div id="fl"></div></div>
+<div><h3>Add Website</h3><form id="sf"><input name="title" placeholder="Website name" required><textarea name="desc" rows="2" placeholder="Description"></textarea><input name="url" type="url" placeholder="https://example.com" required><input name="icon" placeholder="Emoji (🌐)" maxlength="4"><button class="btn" style="margin:0">Add Website</button></form><div id="sl"></div></div>
+<div><h3>Contact Details</h3><form id="stf"><input name="phone" placeholder="Phone / WhatsApp number"><input name="email" placeholder="Email"><input name="address" placeholder="Address"><button class="btn" style="margin:0">Save</button></form></div>
+</div></section>
+
+<a id="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<div id="modal"><div class="box"><h3 id="mt" style="margin:0"></h3><div class="note" id="mn"></div>
+<input type="password" id="p1" placeholder="Password" autocomplete="off"><input type="password" id="p2" placeholder="Confirm password" autocomplete="off">
+<div id="msg"></div><button class="btn" id="mok" style="margin:0">OK</button><button class="btn o" id="mcancel" style="margin:0">Cancel</button></div></div>
+
 <script>
-const $=id=>document.getElementById(id),KEY='rsk_academy_complete_demo_v1';
-const defaults={users:[],pdfs:[],orders:[],subjects:['Physics','Chemistry','Mathematics','Hindi','English'],settings:{upi:'sandeep241910@axl',payee:'Sandeep Kumar',qr:'',whatsapp:'',telegram:'',support:''},discount:0,announcement:'',admin:false,current:null};
-let db=load(),selectedPdf=null;
-if(!db.settings)db.settings={};
-if(!db.settings.upi || db.settings.upi==='Sandeep Kumar' || !db.settings.upi.includes('@'))db.settings.upi='sandeep241910@axl';
-if(!db.settings.payee || db.settings.payee==='RSK Academy')db.settings.payee='Sandeep Kumar';
-save();
-function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function notice(t,err=false){$('notice').textContent=t;$('notice').className='notice'+(err?' err':'');window.scrollTo({top:0,behavior:'smooth'})}
-function openModal(id){$(id).classList.add('show')}function closeModal(id){$(id).classList.remove('show')}
-function user(){return db.users.find(u=>u.email===db.current)||null}
-function isAdmin(){return db.admin===true}
-function currentName(){return user()?.name||'Admin'}
-function signup(){let n=$('authName').value.trim(),e=$('authEmail').value.trim().toLowerCase(),p=$('authPass').value;if(!n||!e||p.length<6)return notice('नाम, सही Email और कम से कम 6 अक्षर का Password भरें।',true);if(db.users.some(u=>u.email===e))return notice('यह Email पहले से रजिस्टर्ड है।',true);db.users.push({name:n,email:e,password:p,photo:'',created:Date.now()});db.current=e;save();closeModal('authModal');render();notice('Signup सफल। आपका Demo अकाउंट बन गया।')}
-function login(){let e=$('authEmail').value.trim().toLowerCase(),p=$('authPass').value;if(e==='admin@rskacademy.in'&&p==='rsk123'){db.admin=true;db.current='admin@rskacademy.in';save();closeModal('authModal');render();notice('Demo Admin Login सफल।');return}let u=db.users.find(x=>x.email===e&&x.password===p);if(!u)return notice('Email या Password गलत है।',true);db.current=e;db.admin=false;save();closeModal('authModal');render();notice('Login सफल।')}
-function forgotPassword(){let e=$('authEmail').value.trim().toLowerCase(),u=db.users.find(x=>x.email===e);if(!u)return notice('पहले Email भरें और सुनिश्चित करें कि यह Demo अकाउंट मौजूद है।',true);let p=prompt('Demo Password Reset: नया Password डालें (कम से कम 6 अक्षर)');if(!p||p.length<6)return notice('Password कम से कम 6 अक्षर का होना चाहिए।',true);u.password=p;save();notice('Demo Password बदल दिया गया। असली वेबसाइट में Email reset link भेजा जाएगा।')}
-function logout(){db.current=null;db.admin=false;save();render();notice('Logout हो गया।')}function adminLogout(){logout()}
-function switchTab(tab){['library','my','history','profile','help'].forEach(x=>$(x+'Page').classList.toggle('hidden',x!==tab));document.querySelectorAll('#mainTabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='profile')renderProfile();if(tab==='my')renderMy();if(tab==='history')renderHistory()}
-function adminTab(tab,btn){['dash','pdfs','payments','students','subjects','settings','reports'].forEach(x=>$('ad'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==tab));document.querySelectorAll('#adminTabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAdmin()}
-function dataUrl(file,cb){let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
-function savePdf(){if(!isAdmin())return;let id=$('editId').value,t=$('fTitle').value.trim(),price=Number($('fPrice').value),sub=$('fSubject').value,chap=$('fChapter').value.trim(),desc=$('fDesc').value.trim(),file=$('fFile').files[0],thumb=$('fThumb').files[0];if(!t||!sub||price<0)return notice('Title, Subject और सही Price भरें।',true);if(!id&&!file)return notice('PDF file चुनें।',true);let old=db.pdfs.find(p=>p.id===id)||{};let finish=(pdf,thumbnail)=>{let p={id:id||String(Date.now()),title:t,price,subject:sub,chapter:chap,desc,pdf:pdf||old.pdf,thumb:thumbnail||old.thumb,created:old.created||Date.now(),active:true};if(id)db.pdfs=db.pdfs.map(x=>x.id===id?p:x);else db.pdfs.unshift(p);save();clearPdfForm();render();notice('PDF सेव हो गई।')};if(file){if(file.type!=='application/pdf')return notice('केवल PDF file चुनें।',true);dataUrl(file,pdf=>{if(thumb)dataUrl(thumb,im=>finish(pdf,im));else finish(pdf,null)})}else if(thumb)dataUrl(thumb,im=>finish(null,im));else finish(null,null)}
-function clearPdfForm(){$('editId').value='';['fTitle','fPrice','fChapter','fDesc','fFile','fThumb'].forEach(x=>$(x).value='');$('pdfFormTitle').textContent='PDF Upload / Add'}
-function editPdf(id){let p=db.pdfs.find(x=>x.id===id);if(!p)return;$('editId').value=p.id;$('fTitle').value=p.title;$('fPrice').value=p.price;$('fSubject').value=p.subject;$('fChapter').value=p.chapter;$('fDesc').value=p.desc;$('pdfFormTitle').textContent='PDF Edit';adminTab('pdfs',document.querySelectorAll('#adminTabs button')[1]);window.scrollTo({top:$('adminPage').offsetTop,behavior:'smooth'})}
-function deletePdf(id){if(!confirm('क्या यह PDF हटानी है?'))return;db.pdfs=db.pdfs.filter(p=>p.id!==id);save();render();notice('PDF हटा दी गई।')}
-function addSubject(){let s=$('newSubject').value.trim();if(!s)return;if(!db.subjects.includes(s))db.subjects.push(s);$('newSubject').value='';save();render();notice('Subject जोड़ दिया गया।')}
-function deleteSubject(s){if(!confirm('Subject हटाएँ?'))return;db.subjects=db.subjects.filter(x=>x!==s);save();render()}
-function validUpiId(value){return /^[A-Za-z0-9._-]{2,}@[A-Za-z0-9.-]{2,}$/.test(String(value||'').trim())}
-function makeUpiUri(pdf,price){let params=new URLSearchParams({pa:db.settings.upi.trim(),pn:db.settings.payee||'RSK Academy',am:String(price),cu:'INR',tn:pdf.title});return 'upi://pay?'+params.toString()}
-function copyUpiId(){let id=(db.settings.upi||'').trim();if(!id)return notice('Admin की UPI ID सेट नहीं है।',true);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(id).then(()=>notice('UPI ID Copy हो गई।')).catch(()=>notice('UPI ID: '+id));}else{prompt('UPI ID Copy करें:',id)}}
-function makeUpiLink(pdf,price){
- const upi=db.settings.upi;
- const payee=db.settings.payee||'Sandeep Kumar';
- return 
+const DEF_C=[
+ {title:"Class 6–8 All Subjects",desc:"Maths, Science aur English ki live classes.",price:"₹499/month",icon:"📗"},
+ {title:"Class 9–10 Board Prep",desc:"Board exam ke liye complete syllabus aur tests.",price:"₹999/month",icon:"📘"},
+ {title:"Spoken English",desc:"Confidence ke saath English bolna seekhein.",price:"₹799/month",icon:"🗣️"}
+];
+const DEF_S=[{title:"RSK Education",desc:"Hamara main online classes portal.",url:"#",icon:"🎓"}];
+const DEF_F=[
+ {title:"Class 12 Physics Notes",desc:"Chapter-wise Physics notes aur important study material.",icon:"⚛️"},
+ {title:"Class 12 Chemistry Notes",desc:"Chemistry ke liye free notes aur revision material.",icon:"🧪"},
+ {title:"Class 12 Maths Notes",desc:"Maths formulas, examples aur practice notes.",icon:"📐"},
+ {title:"Objective Questions",desc:"Board exam preparation ke liye objective questions.",icon:"📝"}
+];
+const DEF_P=[
+ {grad:"linear-gradient(135deg,#1b1464,#5b2a9e 55%,#c9892b)",caption:"Live classes, expert teachers"},
+ {grad:"linear-gradient(135deg,#0f2b5b,#1b6ca8 60%,#2fb7a8)",caption:"Har doubt ka solution"},
+ {grad:"linear-gradient(135deg,#3a0f3f,#a2305e 60%,#f0a04b)",caption:"Padhai hogi bilkul VIP"}
+];
+const ADMIN_PASSWORD="RSK@2027#Admin";
+const STORE_KEY="rsk_education_local_v1";
+const $=id=>document.getElementById(id);
+let unlocked=false,slideData=DEF_P,idx=0,timer=null;
+let state={courses:[],sites:[],features:[],slides:[],settings:{}};
+
+function el(t,c,x){
+ const e=document.createElement(t);
+ if(c)e.className=c;
+ if(x!==undefined)e.textContent=x;
+ return e;
+}
+function loadState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");
+  state.courses=Array.isArray(saved.courses)?saved.courses:[];
+  state.sites=Array.isArray(saved.sites)?saved.sites:[];
+  state.features=Array.isArray(saved.features)?saved.features:[];
+  state.slides=Array.isArray(saved.slides)?saved.slides:[];
+  state.settings=saved.settings&&typeof saved.settings==="object"?saved.settings:{};
+ }catch(e){console.warn("Saved website data could not be read",e)}
+}
+function saveState(){
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true}
+ catch(e){alert("Phone storage bhar gaya hai. Kuch slider photos delete karke phir try karein.");return false}
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}
+}),{threshold:.1});
+function obs(r){r.querySelectorAll(".rv").forEach(n=>io.observe(n))}
+obs(document);
+document.addEventListener("mousemove",e=>{
+ const c=e.target.closest&&e.target.closest(".card");if(!c)return;
+ const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ c.style.transform="perspective(700px) rotateY("+x*7+"deg) rotateX("+-y*7+"deg) translateY(-4px)";
+});
+document.addEventListener("mouseout",e=>{const c=e.target.closest&&e.target.closest(".card");if(c)c.style.transform=""});
+
+/* Slider */
+function go(i){
+ const s=document.querySelectorAll(".sl"),d=document.querySelectorAll("#dots i");if(!s.length)return;
+ idx=(i+s.length)%s.length;
+ s.forEach((n,k)=>n.classList.toggle("on",k===idx));
+ d.forEach((n,k)=>n.classList.toggle("on",k===idx));
+ const c=slideData[idx]&&slideData[idx].caption;
+ $("cap").style.display=c?"block":"none";$("cap").textContent=c||"";
+}
+function buildSlides(list){
+ slideData=list.length?list:DEF_P;
+ const box=$("slides"),dots=$("dots");box.replaceChildren();dots.replaceChildren();
+ slideData.forEach((p,k)=>{
+  const s=el("div","sl"),b=el("div","bg");
+  if(p.url&&/^(data:image\/|\/_blob\/|https:\/\/)/.test(p.url))b.style.backgroundImage="url('"+p.url.replace(/'/g,"%27")+"')";
+  else b.style.background=p.grad||DEF_P[0].grad;
+  s.appendChild(b);box.appendChild(s);
+  const d=el("i");d.onclick=()=>{go(k);rs()};dots.appendChild(d);
+ });
+ go(0);rs();
+}
+function rs(){clearInterval(timer);timer=setInterval(()=>go(idx+1),5500)}
+$("pv").onclick=()=>{go(idx-1);rs()};
+$("nx").onclick=()=>{go(idx+1);rs()};
+let tx=0;
+$("slides").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+$("slides").addEventListener("touchend",e=>{
+ const d=e.changedTouches[0].clientX-tx;
+ if(Math.abs(d)>40){go(idx+(d<0?1:-1));rs()}
+},{passive:true});
+
+function validLink(raw){
+ try{
+  let value=String(raw||"").trim();
+  if(!value)return "#";
+  if(!/^https?:\/\//i.test(value))value="https://"+value;
+  const u=new URL(value);
+  if(u.protocol!=="https:"&&u.protocol!=="http:")return "#";
+  return u.href;
+ }catch(e){return "#"}
+}
+/* Public cards */
+function card(d,isSite){
+ const c=el("div","card rv"+(isSite?"":" course-card"));
+ if(!isSite){
+  const head=el("div","course-head"),ic=el("div","ic",d.icon||"📚"),mark=el("span","course-mark","RSK COURSE");
+  head.append(ic,mark);c.appendChild(head);
+  const content=el("div","course-content");
+  content.appendChild(el("h3",0,d.title));
+  content.appendChild(el("p",0,d.desc||"Course details ke liye humse sampark karein."));
+  const bottom=el("div","course-bottom");
+  if(d.price)bottom.appendChild(el("div","course-fee",d.price));
+  const a=el("a","course-action","Enquire Now →");a.href="#contact";bottom.appendChild(a);
+  content.appendChild(bottom);c.appendChild(content);
+ }else{
+  c.appendChild(el("div","ic",d.icon||"🌐"));
+  c.appendChild(el("h3",0,d.title));
+  c.appendChild(el("p",0,d.desc||""));
+  if(d.url){
+   const a=el("a","btn","Visit Website ↗");
+   a.href=validLink(d.url);a.target="_blank";a.rel="noopener noreferrer";
+   c.appendChild(a);
+  }
+ }
+ return c;
+}
+function featureCard(d){
+ const c=el("div","card feat rv");
+ c.appendChild(el("div","ic",d.icon||"📚"));
+ c.appendChild(el("h3",0,d.title||"FREE NOTES"));
+ c.appendChild(el("p",0,d.desc||"Free study material"));
+ if(d.url){
+  const a=el("a","btn","Open Notes ↗");
+  a.href=validLink(d.url);a.target="_blank";a.rel="noopener noreferrer";
+  a.addEventListener("click",e=>{if(!a.href||a.href==="#"){e.preventDefault();alert("Notes link sahi nahi hai. Admin Panel se link dobara add karein.")}});
+  c.appendChild(a);
+ }
+ return c;
+}
+function renderFeatures(){
+ const docs=state.features.length?state.features:DEF_F;
+ const g=$("featureGrid");if(g){g.replaceChildren();
+ docs.forEach(d=>g.appendChild(featureCard(d)));obs(g);}
+ const l=$("fl");l.replaceChildren();
+ state.features.forEach((d,i)=>{
+  const r=el("div","row"),sp=el("span");sp.textContent=d.title||"FREE NOTES";r.appendChild(sp);
+  const edit=el("button","btn edit","Edit");
+  edit.onclick=()=>{
+   if(!unlocked)return;
+   const title=prompt("Box heading / Notes title",d.title||"");if(title===null)return;
+   const desc=prompt("Description",d.desc||"");if(desc===null)return;
+   const icon=prompt("Emoji",d.icon||"📚");if(icon===null)return;
+   const url=prompt("Google Drive / PDF link (blank = no link)",d.url||"");if(url===null)return;
+   state.features[i]={...d,title,desc,icon,url:url.trim()?validLink(url):""};if(saveState())renderFeatures();
+  };
+  r.appendChild(edit);
+  const del=el("button","btn d","Delete");
+  del.onclick=()=>{
+   if(confirm("Is FREE NOTES box ko delete karein?")){
+    state.features.splice(i,1);if(saveState())renderFeatures();
+   }
+  };
+  r.appendChild(del);l.appendChild(r);
+ });
+}
+function draw(gid,lid,items,defaults,isSite,col){
+ const g=$(gid);if(g){g.replaceChildren();
+ (items.length?items:defaults).forEach(d=>g.appendChild(card(d,isSite)));obs(g);}
+ const l=$(lid);if(!l)return;l.replaceChildren();
+ items.forEach((d,i)=>{
+  const r=el("div","row"),sp=el("span");sp.textContent=d.title||"Item";r.appendChild(sp);
+  if(col==="courses" || col==="sites"){
+   const edit=el("button","btn edit","Edit");
+   edit.onclick=()=>{
+    if(!unlocked)return;
+    const isWebsite=col==="sites";
+    const title=prompt(isWebsite?"Website name":"Course name",d.title||"");if(title===null)return;
+    const desc=prompt("Description",d.desc||"");if(desc===null)return;
+    let updated={...d,title,desc};
+    if(isWebsite){
+     const url=prompt("Website URL (https://...)",d.url||"");if(url===null)return;
+     if(url.trim() && validLink(url)==="#"){alert("Sahi website URL daalein.");return;}
+     updated.url=url.trim()?validLink(url):"";
+    }else{
+     const price=prompt("Course fees",d.price||"");if(price===null)return;
+     const icon=prompt("Course emoji",d.icon||"📚");if(icon===null)return;
+     updated={...updated,price,icon};
+    }
+    state[col][i]=updated;if(saveState())renderAll();
+   };
+   r.appendChild(edit);
+  }
+  const b=el("button","btn d","Delete");
+  b.onclick=()=>{
+   if(confirm("Delete karein?")){
+    state[col].splice(i,1);if(saveState())renderAll();
+   }
+  };
+  r.appendChild(b);l.appendChild(r);
+ });
+}
+function renderAll(){
+ draw("courseGrid","cl",state.courses,DEF_C,false,"courses");
+ draw("siteGrid","sl",state.sites,DEF_S,true,"sites");
+ renderFeatures();
+ renderPhotos();
+ showContact(state.settings);
+}
+function wire(fid,col){
+ $(fid).onsubmit=e=>{
+  e.preventDefault();if(!unlocked)return;
+  const f=e.target,d=Object.fromEntries(new FormData(f));
+  d.created=Date.now();state[col].push(d);
+  if(saveState()){f.reset();renderAll()}
+ };
+}
+
+/* Slider photo management: images are saved in this browser only. */
+function renderPhotos(){
+ buildSlides(state.slides.length?state.slides:DEF_P);
+ const l=$("pl");l.replaceChildren();
+ state.slides.forEach((d,i)=>{
+  const r=el("div","row"),sp=el("span"),im=el("img");
+  if(d.url)im.src=d.url;
+  sp.appendChild(im);sp.appendChild(document.createTextNode(d.caption||"Photo"));r.appendChild(sp);
+  const b=el("button","btn d","Delete");
+  b.onclick=()=>{
+   if(confirm("Photo delete karein?")){
+    state.slides.splice(i,1);if(saveState())renderPhotos();
+   }
+  };
+  r.appendChild(b);l.appendChild(r);
+ });
+}
+function shrink(file){
+ return new Promise((ok,no)=>{
+  const im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{
+   const m=1200,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");
+   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+   c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+   c.toBlob(b=>b?ok(b):no(),"image/jpeg",.72);
+  };
+  im.onerror=no;im.src=u;
+ });
+}
+$("pf").onsubmit=async e=>{
+ e.preventDefault();if(!unlocked)return;
+ const st=$("pst"),f=$("pfile").files[0];if(!f)return;
+ st.textContent="Photo save ho rahi hai…";
+ try{
+  const blob=await shrink(f);
+  if(blob.size>900000){st.textContent="Photo size bahut badi hai. Chhoti photo select karein.";return}
+  const dataUrl=await new Promise((ok,no)=>{
+   const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(blob);
+  });
+  state.slides.push({url:dataUrl,caption:e.target.caption.value,created:Date.now()});
+  if(saveState()){e.target.reset();st.textContent="✅ Photo add ho gayi." ;renderPhotos()}
+ }catch(x){st.textContent="Photo save nahi hui. Dobara try karein."}
+};
+
+/* Contact information */
+function showContact(s){
+ const publicBox=$("contactPublic");
+ if(publicBox){
+  publicBox.replaceChildren();
+  const parts=[];
+  if(s.phone)parts.push("Phone / WhatsApp: "+s.phone);
+  if(s.email)parts.push("Email: "+s.email);
+  if(s.address)parts.push("Address: "+s.address);
+  publicBox.textContent=parts.length?parts.join("  |  "):"Contact details jald update honge.";
+ }
+ const f=$("stf");if(!f)return;
+ ["phone","email","address"].forEach(k=>{if(f.elements[k])f.elements[k].value=s[k]||""});
+ const w=$("wa");let n=(s.phone||"").replace(/\D/g,"");
+ if(n.length===10)n="91"+n;
+ if(n.length>=11){w.href="https://wa.me/"+n;w.style.display="grid"}
+ else w.style.display="none";
+}
+$("stf").onsubmit=e=>{
+ e.preventDefault();if(!unlocked)return;
+ state.settings=Object.fromEntries(new FormData(e.target));
+ if(saveState())alert("Contact details isi browser mein save ho gayi hain.");
+};
+
+/* Fixed admin password; no Firebase connection or external account required. */
+function modal(){
+ $("msg").textContent="";$("p1").value="";$("p2").style.display="none";
+ $("mt").textContent="Admin Login";
+ $("mn").textContent="Admin Panel kholne ke liye password daalein.";
+ $("modal").style.display="flex";$("p1").focus();
+}
+function open_(){
+ unlocked=true;$("modal").style.display="none";$("admin").style.display="block";
+ $("admin").scrollIntoView({behavior:"smooth"});
+}
+$("adminLink").onclick=e=>{
+ e.preventDefault();
+ if(unlocked){open_();return}
+ modal();
+};
+$("mcancel").onclick=()=>$("modal").style.display="none";
+$("mok").onclick=()=>{
+ if($("p1").value===ADMIN_PASSWORD)open_();
+ else $("msg").textContent="Galat password. Dobara try karein.";
+};
+$("p1").addEventListener("keydown",e=>{if(e.key==="Enter")$("mok").click()});
+$("logout").onclick=()=>{
+ unlocked=false;$("admin").style.display="none";scrollTo({top:0,behavior:"smooth"});
+};
+
+/* Background particles */
+(function(){
+ const c=$("fx"),x=c.getContext("2d");
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ let w,h,ps=[];
+ function r(){w=c.width=innerWidth;h=c.height=innerHeight}
+ r();addEventListener("resize",r);
+ for(let i=0;i<40;i++)ps.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.6,v:Math.random()*.4+.1,a:Math.random()*.5+.2});
+ (function f(){
+  x.clearRect(0,0,w,h);
+  ps.forEach(p=>{
+   p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}
+   x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);
+   x.fillStyle="rgba(245,196,81,"+p.a+")";x.fill();
+  });
+  requestAnimationFrame(f);
+ })();
+})();
+
+/* Start website using local browser storage only. */
+loadState();
+wire("cf","courses");wire("sf","sites");wire("ff","features");
+renderAll();
+</script>
+</body>
+</html>
